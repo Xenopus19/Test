@@ -1,0 +1,25 @@
+@startuml
+interface Internet {
+  +connectTo(host: String)
+}
+
+class RealInternet {
+  +connectTo(host: String)
+}
+
+class ProxyInternet {
+  -realInternet: RealInternet
+  -bannedSites: List<String>
+  +connectTo(host: String)
+}
+
+class OfficeWorker {
+  -officeNet: Internet
+  +connect(url: String)
+}
+
+Internet <|.. RealInternet
+Internet <|.. ProxyInternet
+OfficeWorker o-- Internet
+ProxyInternet o-- RealInternet
+@enduml
